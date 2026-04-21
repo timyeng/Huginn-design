@@ -1,0 +1,278 @@
+/* ==========================================================================
+   HUGINN — Cards
+   Mission cards (cream), testimonial cards (dark), stat bars.
+   Requires: tokens.css, hud-brackets.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Mission / Case Study Card — cream surface
+-------------------------------------------------------------------------- */
+
+.mission-card {
+  background-color: var(--cream-card);
+  border: 1px solid var(--cream-border);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition:
+    border-color 150ms var(--ease-surgical),
+    transform 200ms var(--ease-surgical);
+}
+
+.mission-card:hover {
+  border-color: var(--orange);
+  transform: scale(1.01);
+}
+
+/* Image container */
+.mission-card__image {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--cream-inset);
+}
+
+.mission-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 200ms var(--ease-surgical);
+}
+
+.mission-card:hover .mission-card__image img {
+  filter: brightness(1.05);
+}
+
+/* Slide-up CTA overlay */
+.mission-card__overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-md);
+  background: linear-gradient(0deg, rgba(245,242,227,0.95) 0%, transparent 100%);
+  transform: translateY(100%);
+  transition: transform 300ms var(--ease-reveal);
+}
+
+.mission-card:hover .mission-card__overlay {
+  transform: translateY(0);
+}
+
+.mission-card__overlay-link {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+/* Content */
+.mission-card__body {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+.mission-card__title {
+  font-family: var(--font-body);
+  font-size: var(--text-h4);
+  font-weight: 500;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.mission-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.mission-card__location {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  color: var(--grey);
+}
+
+/* --------------------------------------------------------------------------
+   Stat / Metrics Bar
+-------------------------------------------------------------------------- */
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.stats-bar__cell {
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.stats-bar__cell + .stats-bar__cell {
+  border-left: 1px solid var(--dark-border);
+}
+
+/* Cream variant */
+.cream-section .stats-bar__cell + .stats-bar__cell {
+  border-left-color: var(--cream-border);
+}
+
+.stats-bar__number {
+  font-family: var(--font-body);
+  font-size: var(--text-stat);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--orange);
+}
+
+.dark-section .stats-bar__number {
+  color: var(--yellow);
+}
+
+.stats-bar__label {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 400;
+  color: var(--grey);
+}
+
+@media (max-width: 480px) {
+  .stats-bar {
+    grid-template-columns: 1fr;
+  }
+  .stats-bar__cell + .stats-bar__cell {
+    border-left: none;
+    border-top: 1px solid var(--dark-border);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Testimonial Card — dark surface, split layout
+-------------------------------------------------------------------------- */
+
+.testimonial-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  overflow: hidden;
+}
+
+.testimonial-card__text {
+  padding: var(--space-3xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-lg);
+}
+
+.testimonial-card__quote-mark {
+  font-family: var(--font-body);
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1;
+  margin-bottom: -var(--space-md);
+}
+
+.testimonial-card__quote {
+  font-family: var(--font-body);
+  font-size: var(--text-h4);
+  font-weight: 400;
+  color: var(--text-light);
+  line-height: 1.5;
+  margin: 0;
+  font-style: normal;
+}
+
+.testimonial-card__attribution {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  color: var(--grey);
+}
+
+.testimonial-card__image {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--dark-inset);
+}
+
+.testimonial-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Testimonial slider progress */
+.testimonial-progress {
+  height: 1px;
+  background-color: var(--grey);
+  position: relative;
+  margin-top: var(--space-lg);
+}
+
+.testimonial-progress__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: var(--orange);
+  transition: width 300ms var(--ease-surgical);
+}
+
+@media (max-width: 768px) {
+  .testimonial-card {
+    grid-template-columns: 1fr;
+  }
+  .testimonial-card__image {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Feature / Long-form card (surveillance, process)
+-------------------------------------------------------------------------- */
+
+.feature-card {
+  background-color: var(--dark-card);
+  border: 1px solid var(--dark-border);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: border-color 150ms var(--ease-surgical);
+}
+
+.feature-card:hover {
+  border-color: var(--dark-border-active);
+}
+
+.feature-card__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  color: var(--yellow);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.feature-card__title {
+  font-family: var(--font-body);
+  font-size: var(--text-h4);
+  font-weight: 500;
+  color: var(--text-light);
+  margin: 0;
+}
+
+.feature-card__body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  color: var(--text-light-2);
+  margin: 0;
+}

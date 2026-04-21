@@ -1,0 +1,94 @@
+/* ==========================================================================
+   HUGINN — Signal Strip (Marquee)
+   Full-width orange marquee. Pauses on hover.
+   Requires: tokens.css
+
+   HTML structure:
+   <div class="signal-strip" aria-hidden="true">
+     <div class="signal-strip__track">
+       <span class="signal-strip__item">ORTHOMOSAIC</span>
+       <span class="signal-strip__sep">·</span>
+       <!-- repeat items, then duplicate the whole set for seamless loop -->
+     </div>
+   </div>
+   ========================================================================== */
+
+.signal-strip {
+  width: 100%;
+  height: 44px;
+  background-color: var(--orange);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: var(--z-card);
+}
+
+/* --------------------------------------------------------------------------
+   Track — contains two copies of items for seamless loop
+-------------------------------------------------------------------------- */
+
+.signal-strip__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: signal-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+/* Pause on hover */
+.signal-strip:hover .signal-strip__track {
+  animation-play-state: paused;
+}
+
+@keyframes signal-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* --------------------------------------------------------------------------
+   Items
+-------------------------------------------------------------------------- */
+
+.signal-strip__item {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--black);
+  padding: 0 var(--space-lg);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.signal-strip__sep {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: rgba(25, 25, 24, 0.40);
+  padding: 0 var(--space-sm);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Speed variants
+-------------------------------------------------------------------------- */
+
+.signal-strip--fast .signal-strip__track {
+  animation-duration: 16s;
+}
+
+.signal-strip--slow .signal-strip__track {
+  animation-duration: 48s;
+}
+
+/* Mobile — slightly slower */
+@media (max-width: 480px) {
+  .signal-strip__track {
+    animation-duration: 38s;
+  }
+  .signal-strip__item {
+    font-size: 11px;
+    padding: 0 var(--space-md);
+  }
+}

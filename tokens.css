@@ -1,0 +1,185 @@
+/* ==========================================================================
+   HUGINN — Design Tokens
+   All CSS custom properties. Import this first before any other stylesheet.
+   ========================================================================== */
+
+:root {
+
+  /* --------------------------------------------------------------------------
+     Palette
+  -------------------------------------------------------------------------- */
+
+  --black:  #191918;   /* Near-black — dark canvas, text on cream */
+  --cream:  #FFFEF1;   /* Warm cream — light canvas, text on dark */
+  --grey:   #B0B0A9;   /* Ash grey — separators, inactive, secondary UI */
+  --orange: #FF5A0E;   /* Signal orange — primary accent, use sparingly */
+  --yellow: #F3FF44;   /* Data yellow — secondary accent, dark surfaces only */
+
+  /* Orange variants */
+  --orange-hover: #E04A00;
+  --orange-dim:   rgba(255, 90, 14, 0.10);
+  --orange-glow:  rgba(255, 90, 14, 0.20);
+
+  /* Yellow variants */
+  --yellow-dim:  rgba(243, 255, 68, 0.10);
+  --yellow-dark: #C8D400; /* darkened — for rare chip use on cream only */
+
+  /* --------------------------------------------------------------------------
+     Dark Surface Stack
+  -------------------------------------------------------------------------- */
+
+  --dark-canvas:        #191918;
+  --dark-card:          #222220;
+  --dark-inset:         #2A2A27;
+  --dark-border:        rgba(255, 254, 241, 0.08);
+  --dark-border-active: rgba(255, 254, 241, 0.20);
+
+  /* Blueprint grid — applied as background-image on dark sections */
+  --dark-grid: linear-gradient(
+      rgba(255, 254, 241, 0.02) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 254, 241, 0.02) 1px,
+      transparent 1px
+    );
+  --dark-grid-size: 40px 40px;
+
+  /* --------------------------------------------------------------------------
+     Cream Surface Stack
+  -------------------------------------------------------------------------- */
+
+  --cream-canvas:        #FFFEF1;
+  --cream-card:          #F5F2E3;
+  --cream-inset:         #EAE6D4;
+  --cream-border:        rgba(25, 25, 24, 0.10);
+  --cream-border-active: rgba(25, 25, 24, 0.30);
+
+  /* --------------------------------------------------------------------------
+     Text — Dark Surface
+  -------------------------------------------------------------------------- */
+
+  --text-light:   #FFFEF1;                    /* headings */
+  --text-light-2: rgba(255, 254, 241, 0.70);  /* body */
+  --text-light-3: rgba(255, 254, 241, 0.40);  /* muted / legal */
+
+  /* --------------------------------------------------------------------------
+     Text — Cream Surface
+  -------------------------------------------------------------------------- */
+
+  --text-dark:   #191918;   /* headings */
+  --text-dark-2: #3D3B33;   /* body */
+  --text-dark-3: #B0B0A9;   /* muted / secondary */
+
+  /* --------------------------------------------------------------------------
+     Typography
+  -------------------------------------------------------------------------- */
+
+  --font-body: 'Archivo', sans-serif;
+  --font-mono: 'Courier New', 'Lucida Console', 'Andale Mono', monospace;
+
+  /* Scale (1rem = 14px) */
+  --text-display: 5rem;       /* 70px */
+  --text-h1:      3.85rem;    /* 53.9px */
+  --text-h2:      3rem;       /* 42px */
+  --text-h3:      2.48rem;    /* 34.7px */
+  --text-h4:      1.5rem;     /* 21px */
+  --text-body:    1rem;       /* 14px */
+  --text-small:   0.857rem;   /* 12px */
+  --text-mono:    0.786rem;   /* 11px */
+  --text-stat:    2.48rem;    /* 34.7px — same as H3, but bold + coloured */
+
+  /* --------------------------------------------------------------------------
+     Easing
+  -------------------------------------------------------------------------- */
+
+  --ease-surgical: cubic-bezier(0.2, 0, 0, 1);    /* UI interactions */
+  --ease-reveal:   cubic-bezier(0.23, 1, 0.32, 1); /* scroll entry */
+  --ease-data:     linear;                          /* counters, progress */
+
+  /* --------------------------------------------------------------------------
+     Spacing
+  -------------------------------------------------------------------------- */
+
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+
+  /* --------------------------------------------------------------------------
+     Layout
+  -------------------------------------------------------------------------- */
+
+  --container-max: 1280px;
+  --container-pad: clamp(24px, 5vw, 80px);
+  --nav-height:    56px;
+  --chapter-height: 40px;
+
+  /* --------------------------------------------------------------------------
+     Z-Index
+  -------------------------------------------------------------------------- */
+
+  --z-base:    0;
+  --z-card:    10;
+  --z-overlay: 50;
+  --z-nav:     200;
+  --z-chapter: 100;
+  --z-splash:  999;
+}
+
+/* --------------------------------------------------------------------------
+   Hard Resets
+-------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0 !important; /* 0px radius — non-negotiable system rule */
+}
+
+html {
+  font-size: 14px; /* 1rem = 14px */
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  background-color: var(--dark-canvas);
+  color: var(--text-light);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --------------------------------------------------------------------------
+   Surface Utility Classes
+-------------------------------------------------------------------------- */
+
+.dark-section {
+  background-color: var(--dark-canvas);
+  color: var(--text-light);
+  background-image: var(--dark-grid);
+  background-size: var(--dark-grid-size);
+}
+
+.cream-section {
+  background-color: var(--cream-canvas);
+  color: var(--text-dark);
+}
+
+/* Focus visible — accessibility */
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}

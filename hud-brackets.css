@@ -1,0 +1,110 @@
+/* ==========================================================================
+   HUGINN — HUD Corner Brackets
+   Add .hud-frame to any card or image container.
+   Brackets appear on hover. Colour adapts to surface.
+   Requires: tokens.css
+   ========================================================================== */
+
+.hud-frame {
+  position: relative;
+}
+
+/* Top-left bracket */
+.hud-frame::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 16px;
+  height: 16px;
+  border-top: 1px solid var(--orange);
+  border-left: 1px solid var(--orange);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-surgical);
+  z-index: var(--z-overlay);
+}
+
+/* Bottom-right bracket */
+.hud-frame::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 16px;
+  height: 16px;
+  border-bottom: 1px solid var(--orange);
+  border-right: 1px solid var(--orange);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-surgical);
+  z-index: var(--z-overlay);
+}
+
+/* Reveal on hover */
+.hud-frame:hover::before,
+.hud-frame:hover::after {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Dark section variant — yellow brackets
+-------------------------------------------------------------------------- */
+
+.dark-section .hud-frame::before,
+.dark-section .hud-frame::after,
+.hud-frame--yellow::before,
+.hud-frame--yellow::after {
+  border-color: var(--yellow);
+}
+
+/* --------------------------------------------------------------------------
+   Always-visible variant (no hover required)
+-------------------------------------------------------------------------- */
+
+.hud-frame--visible::before,
+.hud-frame--visible::after {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Large variant — 24×24px
+-------------------------------------------------------------------------- */
+
+.hud-frame--lg::before,
+.hud-frame--lg::after {
+  width: 24px;
+  height: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   Scan line — fires once on .is-scanning class (set via IntersectionObserver)
+-------------------------------------------------------------------------- */
+
+.hud-frame.scan-target::after {
+  /* Note: scan-target replaces the ::after bracket when applied.
+     Use .hud-frame.scan-target with a dedicated scan-line element instead,
+     or use .hud-frame + .scan-line sibling pattern. */
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background-color: rgba(255, 90, 14, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  z-index: var(--z-overlay);
+}
+
+.scan-line.is-scanning {
+  opacity: 1;
+  animation: scan-line-anim 900ms var(--ease-data) forwards;
+}
+
+@keyframes scan-line-anim {
+  from { top: 0%; }
+  to   { top: 100%; opacity: 0; }
+}

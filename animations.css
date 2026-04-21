@@ -1,0 +1,280 @@
+/* ==========================================================================
+   HUGINN — Animation System
+   Keyframes, scroll-linked transitions, reveal utilities.
+   Requires: tokens.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Scroll Reveal — base state (hidden)
+   JS adds .is-visible via IntersectionObserver (see reveal-observer.js)
+-------------------------------------------------------------------------- */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 400ms var(--ease-reveal),
+    transform 400ms var(--ease-reveal);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children — add delay via --delay custom property */
+[data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 400ms var(--ease-reveal),
+    transform 400ms var(--ease-reveal);
+}
+
+[data-reveal-stagger].is-visible > *:nth-child(1) { transition-delay: 0ms; }
+[data-reveal-stagger].is-visible > *:nth-child(2) { transition-delay: 80ms; }
+[data-reveal-stagger].is-visible > *:nth-child(3) { transition-delay: 160ms; }
+[data-reveal-stagger].is-visible > *:nth-child(4) { transition-delay: 240ms; }
+[data-reveal-stagger].is-visible > *:nth-child(5) { transition-delay: 320ms; }
+[data-reveal-stagger].is-visible > *:nth-child(6) { transition-delay: 400ms; }
+
+[data-reveal-stagger].is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Horizontal Scroll — Disciplines Section
+   600vh wrapper, 6 panels, CSS Scroll Timeline
+-------------------------------------------------------------------------- */
+
+.disciplines-wrapper {
+  height: 600vh;
+  position: relative;
+}
+
+.disciplines-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.disciplines-track {
+  display: flex;
+  width: 600vw;
+  height: 100%;
+  will-change: transform;
+  animation: scroll-disciplines linear;
+  animation-timeline: scroll(root);
+  animation-range: entry 0% exit 100%;
+}
+
+.disciplines-track > .disciplines-panel {
+  width: 100vw;
+  height: 100%;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-5xl) var(--container-pad);
+}
+
+@keyframes scroll-disciplines {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-500vw); }
+}
+
+/* Horizontal scroll progress bar */
+.disciplines-progress {
+  position: fixed;
+  bottom: var(--chapter-height);
+  left: 0;
+  height: 4px;
+  background-color: var(--orange);
+  width: 0%;
+  transition: width 0ms;
+  z-index: calc(var(--z-chapter) - 1);
+  animation: progress-disciplines linear;
+  animation-timeline: scroll(root);
+  animation-range: entry 0% exit 100%;
+}
+
+@keyframes progress-disciplines {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* Mobile fallback */
+@media (max-width: 768px) {
+  .disciplines-wrapper  { height: auto; }
+  .disciplines-sticky   { position: relative; height: auto; overflow: visible; }
+  .disciplines-track    { flex-direction: column; width: 100%; animation: none; }
+  .disciplines-panel    { width: 100%; min-height: 80vh; }
+  .disciplines-progress { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Halftone Reveal — image treatment transition
+-------------------------------------------------------------------------- */
+
+.halftone-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.halftone-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    var(--yellow) 1px,
+    transparent 1px
+  );
+  background-size: 4px 4px;
+  mix-blend-mode: screen;
+  opacity: 1;
+  transition: opacity 1200ms var(--ease-reveal);
+  pointer-events: none;
+}
+
+/* Cream section variant — orange dots */
+.cream-section .halftone-overlay {
+  background-image: radial-gradient(
+    circle,
+    var(--orange) 1px,
+    transparent 1px
+  );
+  mix-blend-mode: multiply;
+}
+
+.halftone-photo {
+  opacity: 0;
+  transition: opacity 1200ms var(--ease-reveal);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.halftone-container.is-visible .halftone-overlay { opacity: 0; }
+.halftone-container.is-visible .halftone-photo   { opacity: 1; }
+
+/* Background halftone texture (Mode C) */
+.halftone-bg {
+  background-image: radial-gradient(
+    circle,
+    rgba(243, 255, 68, 0.04) 1px,
+    transparent 1px
+  );
+  background-size: 12px 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Bayer Dither Overlay (Mode B)
+   Overlaid on photographs via ::after
+-------------------------------------------------------------------------- */
+
+.dither-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.dither-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Bayer 4×4 dither pattern as inline SVG data URI */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect x='0' y='0' width='1' height='1' fill='white' opacity='0.06'/%3E%3Crect x='2' y='2' width='1' height='1' fill='white' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 4px 4px;
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   View Transition API — page navigation
+-------------------------------------------------------------------------- */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: 250ms var(--ease-surgical) both vt-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: 300ms var(--ease-reveal) both vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Stat counter — animated number increment
+   JS-driven, uses data-count attribute
+-------------------------------------------------------------------------- */
+
+.stat-counter {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   Splash gate — full-screen entry
+-------------------------------------------------------------------------- */
+
+.splash-gate {
+  position: fixed;
+  inset: 0;
+  background-color: var(--dark-canvas);
+  z-index: var(--z-splash);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-xl);
+  transition: opacity 400ms var(--ease-surgical);
+}
+
+.splash-gate.is-exiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-gate__wordmark {
+  font-family: var(--font-body);
+  font-size: var(--text-display);
+  font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: -0.03em;
+}
+
+.splash-gate__enter {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  color: var(--grey);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 150ms var(--ease-surgical);
+}
+
+.splash-gate__enter::before { content: '[ '; }
+.splash-gate__enter::after  { content: ' ]'; }
+
+.splash-gate__enter:hover { color: var(--text-light); }

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Huginn — Design System Demo</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="typography.css">
+  <link rel="stylesheet" href="buttons.css">
+  <link rel="stylesheet" href="nav.css">
+  <link rel="stylesheet" href="hud-brackets.css">
+  <link rel="stylesheet" href="bracket-labels.css">
+  <link rel="stylesheet" href="ascii-card.css">
+  <link rel="stylesheet" href="signal-strip.css">
+  <link rel="stylesheet" href="cards.css">
+  <link rel="stylesheet" href="accordion.css">
+  <link rel="stylesheet" href="animations.css">
+  <link rel="stylesheet" href="halftone.css">
+
+  <style>
+    /* Demo-specific layout */
+    .demo-section {
+      padding: 80px var(--container-pad);
+      max-width: var(--container-max);
+      margin: 0 auto;
+    }
+    .demo-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-mono);
+      color: var(--yellow);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--dark-border);
+    }
+    .demo-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .demo-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .swatch {
+      height: 80px;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+    body { padding-top: var(--nav-height); padding-bottom: var(--chapter-height); }
+  </style>
+</head>
+<body>
+
+  <!-- Splash Gate -->
+  <div class="splash-gate">
+    <div class="splash-gate__wordmark" data-scramble>HUGINN</div>
+    <div class="splash-gate__enter">ENTER</div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <a class="nav__wordmark" href="#">HUGINN</a>
+    <ul class="nav__links">
+      <li><a class="nav__link is-active" href="#">MISSIONS</a></li>
+      <li><a class="nav__link" href="#">DISCIPLINES</a></li>
+      <li><a class="nav__link" href="#">PROCESS</a></li>
+      <li><a class="nav__link" href="#">INTELLIGENCE</a></li>
+    </ul>
+    <a class="nav__cta" href="#">[ BRIEF US ]</a>
+  </nav>
+
+  <!-- =====================================================================
+       § 01 — COLOUR PALETTE
+  ====================================================================== -->
+  <section class="dark-section" data-chapter="§ 01" data-chapter-name="PALETTE">
+    <div class="demo-section">
+      <div class="demo-label">§ 01 · Colour Palette</div>
+      <div class="demo-grid-3">
+        <div class="swatch hud-frame" style="background:#191918; border:1px solid rgba(255,254,241,0.08);">
+          <span style="color:#FFFEF1;font-family:var(--font-mono);font-size:10px;">#191918 · Black</span>
+        </div>
+        <div class="swatch hud-frame" style="background:#FFFEF1;">
+          <span style="color:#191918;font-family:var(--font-mono);font-size:10px;">#FFFEF1 · Cream</span>
+        </div>
+        <div class="swatch hud-frame" style="background:#B0B0A9;">
+          <span style="color:#191918;font-family:var(--font-mono);font-size:10px;">#B0B0A9 · Grey</span>
+        </div>
+        <div class="swatch hud-frame" style="background:#FF5A0E;">
+          <span style="color:#191918;font-family:var(--font-mono);font-size:10px;">#FF5A0E · Orange</span>
+        </div>
+        <div class="swatch hud-frame" style="background:#F3FF44;">
+          <span style="color:#191918;font-family:var(--font-mono);font-size:10px;">#F3FF44 · Yellow</span>
+        </div>
+        <div class="swatch" style="background:#222220; border:1px solid rgba(255,254,241,0.08);">
+          <span style="color:#B0B0A9;font-family:var(--font-mono);font-size:10px;">#222220 · Dark Card</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       § 02 — TYPOGRAPHY
+  ====================================================================== -->
+  <section class="dark-section" data-chapter="§ 02" data-chapter-name="TYPOGRAPHY">
+    <div class="demo-section">
+      <div class="demo-label">§ 02 · Typography</div>
+      <p class="text-mono" style="color:var(--grey);margin-bottom:32px;">Archivo · 1rem = 14px</p>
+
+      <div data-reveal><div class="text-display" data-scramble>Display · 5rem</div></div>
+      <div data-reveal><h1>H1 · Fly once. Know everything.</h1></div>
+      <div data-reveal><h2>H2 · Data outlives the flight.</h2></div>
+      <div data-reveal><h3>H3 · Orthomosaic · Point Cloud</h3></div>
+      <div data-reveal><h4>H4 · Section subtitle, callout header</h4></div>
+      <div data-reveal><p>Body · 1rem / 14px — Every flight Huginn runs returns a dataset, not just footage. We capture to centimetre-level precision, process through photogrammetry pipelines, and deliver outputs your engineers and architects can use immediately.</p></div>
+      <div data-reveal><p class="text-small" style="color:var(--grey);">Small · 0.857rem / 12px — Metadata, captions, legal text</p></div>
+      <div data-reveal><span class="text-mono" style="color:var(--yellow);">[ 01 ] MONO LABEL · 0.786rem</span></div>
+    </div>
+  </section>
+
+  <!-- Signal Strip -->
+  <div class="signal-strip" aria-hidden="true">
+    <div class="signal-strip__track">
+      <span class="signal-strip__item">ORTHOMOSAIC</span>
+      <span class="signal-strip__sep">·</span>
+      <span class="signal-strip__item">POINT CLOUD</span>
+      <span class="signal-strip__sep">·</span>
+      <span class="signal-strip__item">DIGITAL TWIN</span>
+      <span class="signal-strip__sep">·</span>
+      <span class="signal-strip__item">BIM INTEGRATION</span>
+      <span class="signal-strip__sep">·</span>
+      <span class="signal-strip__item">GIRONDE</span>
+      <span class="signal-strip__sep">·</span>
+      <span class="signal-strip__item">RTK PRECISION</span>
+      <span class="signal-strip__sep">·</span>
+      <span class="signal-strip__item">BVLOS AUTHORISED</span>
+      <span class="signal-strip__sep">·</span>
+      <span class="signal-strip__item">AERIAL INTELLIGENCE</span>
+      <span class="signal-strip__sep">·</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="signal-strip__item">ORTHOMOSAIC</span>
+      <span class="signal-strip__sep">·</span>
+      <span class="signal-strip__item">POINT CLOUD</span>
+      <span class="signal-strip__sep">·</span>
+      <span class="signal-strip__item">DIGITAL TWIN</span>
+      <span class="signal-strip__sep">·</span>
+      <span class="signal-strip__item">BIM INTEGRATION</span>
+      <span class="signal-strip__sep">·</span>
+      <span class="signal-strip__item">GIRONDE</span>
+      <span class="signal-strip__sep">·</span>
+      <span class="signal-strip__item">RTK PRECISION</span>
+      <span class="signal-strip__sep">·</span>
+      <span class="signal-strip__item">BVLOS AUTHORISED</span>
+      <span class="signal-strip__sep">·</span>
+      <span class="signal-strip__item">AERIAL INTELLIGENCE</span>
+      <span class="signal-strip__sep">·</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       § 03 — BUTTONS
+  ====================================================================== -->
+  <section class="dark-section" data-chapter="§ 03" data-chapter-name="BUTTONS">
+    <div class="demo-section">
+      <div class="demo-label">§ 03 · Buttons</div>
+      <div class="demo-row" data-reveal-stagger>
+        <a class="btn btn-primary btn-bracket">BRIEF US</a>
+        <a class="btn btn-secondary--dark">SECONDARY</a>
+        <a class="btn btn-ghost btn-arrow">VIEW MISSIONS</a>
+        <a class="btn btn-data btn-bracket">DATA BUTTON</a>
+      </div>
+      <div class="demo-row">
+        <a class="btn btn-primary btn-bracket btn-sm">SMALL</a>
+        <a class="btn btn-primary btn-bracket">DEFAULT</a>
+        <a class="btn btn-primary btn-bracket btn-lg">LARGE</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       § 04 — [ BRACKET ] LABELS
+  ====================================================================== -->
+  <section class="dark-section" data-chapter="§ 04" data-chapter-name="LABELS">
+    <div class="demo-section">
+      <div class="demo-label">§ 04 · [ Bracket ] Labels</div>
+      <div class="demo-row" data-reveal-stagger>
+        <span class="bracket-label">01</span>
+        <span class="bracket-section">§ 05</span>
+        <span class="bracket-tag">CARTOGRAPHY</span>
+        <span class="bracket-tag bracket-tag--open">OPEN</span>
+        <span class="bracket-tag bracket-tag--closed">CLOSED</span>
+        <span class="bracket-tag bracket-tag--active">ACTIVE</span>
+        <a class="bracket-cta bracket-cta--orange" href="#">VIEW MISSION</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       § 05 — ASCII CARDS
+  ====================================================================== -->
+  <section class="dark-section" data-chapter="§ 05" data-chapter-name="ASCII CARDS">
+    <div class="demo-section">
+      <div class="demo-label">§ 05 · ASCII Discipline Cards</div>
+      <p style="color:var(--grey);margin-bottom:32px;font-size:var(--text-small);">Hover the cards to reveal ASCII overlays.</p>
+      <div class="demo-grid-3" data-reveal-stagger>
+
+        <!-- Cartography card -->
+        <div class="discipline-card hud-frame"
+          data-ascii-frames='["  ___________\n /     ___   /\\\n/     /   \\ / /\n\\    / /\\ / /\n \\ / /  X /\n  \\/_____/", "  ___________\n /  *  ___  /\\\n/ * /  *  \\ /\n\\ / * /\\ /*/\n *\\ / * X /\n  \\/_____*/", "  ___________\n /**__*__*  /\\\n/* */  * \\ / \n\\ */* /\\ / /\n \\ / / *X /\n  \\/*___*/"]'>
+          <div class="ascii-overlay" aria-hidden="true"></div>
+          <div class="ascii-card__content" style="display:flex;flex-direction:column;gap:12px;">
+            <span class="discipline-card__label">[ 01 / 06 ]</span>
+            <h3 class="discipline-card__name">Cartography &amp; Topography</h3>
+            <p class="discipline-card__deliverables">GeoTIFF · DEM · DSM · Contour DXF · SHP · KMZ</p>
+            <a class="discipline-card__cta">[ EXPLORE → ]</a>
+          </div>
+        </div>
+
+        <!-- Inspection card -->
+        <div class="discipline-card hud-frame"
+          data-ascii-frames='["    [======]\n   /|  ()  |\\\n  / |  ||  | \\\n |  | /--\\ |  |\n  \\ |/    \\|  |\n   \\|______|/", "    [======]\n   /|  **  |\\\n  /*|  ||  |*\\\n |  |*/--\\*|  |\n  \\ |/    \\| *|\n   \\|______|*/"]'>
+          <div class="ascii-overlay" aria-hidden="true"></div>
+          <div class="ascii-card__content" style="display:flex;flex-direction:column;gap:12px;">
+            <span class="discipline-card__label">[ 03 / 06 ]</span>
+            <h3 class="discipline-card__name">Inspection &amp; Survey</h3>
+            <p class="discipline-card__deliverables">Annotated Report · Thermal RJPEG · NDVI Multispectral</p>
+            <a class="discipline-card__cta">[ EXPLORE → ]</a>
+          </div>
+        </div>
+
+        <!-- 3D Photogrammetry card -->
+        <div class="discipline-card hud-frame"
+          data-ascii-frames='["  . : . : . :\n : . * . * .\n. : . : . : .\n : * . : * .\n. : . * . : .\n : . : . : .", "  * : * : * :\n : . * . * .\n* : * : * : *\n : * . : * .\n* : * * * : *\n : * : * : *"]'>
+          <div class="ascii-overlay" aria-hidden="true"></div>
+          <div class="ascii-card__content" style="display:flex;flex-direction:column;gap:12px;">
+            <span class="discipline-card__label">[ 04 / 06 ]</span>
+            <h3 class="discipline-card__name">Photogrammetry &amp; 3D</h3>
+            <p class="discipline-card__deliverables">E57 · LAS/LAZ · OBJ/FBX · Potree · Digital Twin</p>
+            <a class="discipline-card__cta">[ EXPLORE → ]</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       § 06 — STATS BAR
+  ====================================================================== -->
+  <section class="dark-section" data-chapter="§ 06" data-chapter-name="METRICS">
+    <div class="demo-section">
+      <div class="demo-label">§ 06 · Metrics Bar</div>
+      <div class="stats-bar" data-reveal>
+        <div class="stats-bar__cell">
+          <span class="stats-bar__number">
+            &lt;&nbsp;<span class="stat-counter" data-count="1.5" data-count-suffix="cm">1.5cm</span>
+          </span>
+          <span class="stats-bar__label">GSD with GCP</span>
+        </div>
+        <div class="stats-bar__cell">
+          <span class="stats-bar__number">
+            <span class="stat-counter" data-count="100" data-count-suffix="+">100+</span>
+          </span>
+          <span class="stats-bar__label">Missions Delivered</span>
+        </div>
+        <div class="stats-bar__cell">
+          <span class="stats-bar__number">RTK</span>
+          <span class="stats-bar__label">GNSS Lock — Standard</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       § 07 — HUD BRACKETS + SCAN LINE
+  ====================================================================== -->
+  <section class="cream-section" data-chapter="§ 07" data-chapter-name="HUD FRAMES">
+    <div class="demo-section">
+      <div class="demo-label" style="color:var(--orange);border-color:var(--cream-border);">§ 07 · HUD Brackets &amp; Scan Line</div>
+      <p style="color:var(--grey);margin-bottom:32px;font-size:var(--text-small);">Hover image frames to see bracket + scan line. HUD brackets: cream section = orange; dark section = yellow.</p>
+      <div class="demo-grid-3">
+        <div class="hud-image-frame hud-frame scan-target" data-reveal style="aspect-ratio:4/3;background:#EAE6D4;display:flex;align-items:center;justify-content:center;">
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--grey);text-align:center;">[ AERIAL IMAGE PLACEHOLDER ]<br>1620 × 1080</div>
+          <div class="scan-line"></div>
+          <span class="hud-image-frame__caption">DJI P4 RTK · RTK LOCK</span>
+        </div>
+        <div class="hud-image-frame hud-frame scan-target" data-reveal style="aspect-ratio:4/3;background:#EAE6D4;display:flex;align-items:center;justify-content:center;">
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--grey);text-align:center;">[ THERMAL IMAGE PLACEHOLDER ]<br>640 × 512</div>
+          <div class="scan-line"></div>
+          <span class="hud-image-frame__caption">Zenmuse H20T · RADIOMETRIC</span>
+        </div>
+        <div class="hud-image-frame hud-frame scan-target" data-reveal style="aspect-ratio:4/3;background:#EAE6D4;display:flex;align-items:center;justify-content:center;">
+          <div style="font-family:var(--font-mono);font-size:11px;color:var(--grey);text-align:center;">[ POINT CLOUD PLACEHOLDER ]<br>E57 FORMAT</div>
+          <div class="scan-line"></div>
+          <span class="hud-image-frame__caption">DJI L2 · 240K pts/sec</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       § 08 — FAQ ACCORDION
+  ====================================================================== -->
+  <section class="cream-section" data-chapter="§ 08" data-chapter-name="FAQ">
+    <div class="demo-section">
+      <div class="demo-label" style="color:var(--orange);border-color:var(--cream-border);">§ 08 · FAQ Accordion</div>
+      <div class="faq" data-reveal>
+
+        <div class="faq__item">
+          <button class="faq__trigger">
+            <span class="faq__question">What file formats do you deliver?</span>
+            <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__body">
+            <div class="faq__body-inner">
+              <p class="faq__answer">Deliverables depend on the discipline. Aerial mapping missions produce GeoTIFF orthomosaics, LAS/LAZ point clouds, DSM/DEM rasters, and SHP/KMZ for GIS. Architecture and BIM clients receive IFC, RCP, and E57 point clouds compatible with Revit and ArchiCAD. Photogrammetry outputs include OBJ, FBX, and STL mesh formats. All deliverables arrive via a secure cloud link plus raw file download.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__trigger">
+            <span class="faq__question">Can you fly in controlled airspace (CTR)?</span>
+            <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__body">
+            <div class="faq__body-inner">
+              <p class="faq__answer">Yes. We coordinate NOTAM filings and CTR authorisations before every mission in controlled zones. For the Bordeaux Métropole area and Mérignac CTR this is standard procedure. Authorisation timeline is typically 5–10 working days depending on the authority's queue. We handle all paperwork — you confirm the mission date.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__trigger">
+            <span class="faq__question">How accurate is RTK without GCPs?</span>
+            <span class="faq__icon">+</span>
+          </button>
+          <div class="faq__body">
+            <div class="faq__body-inner">
+              <p class="faq__answer">RTK-only accuracy (no GCPs) is typically 3–5cm horizontal and 5–10cm vertical under good GNSS conditions. Adding GCPs brings this to &lt;1.5cm horizontal and &lt;3cm vertical. For structural inspections and visual deliverables RTK-only is sufficient. For cadastral surveying, BIM integration, or engineering-grade topographic data, GCPs are recommended.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       § 09 — SIGNAL CTA
+  ====================================================================== -->
+  <section style="background:var(--orange);padding:80px var(--container-pad);text-align:center;" data-chapter="§ 09" data-chapter-name="CTA">
+    <div data-reveal>
+      <h2 style="color:var(--black);margin-bottom:16px;">Ready to fly?</h2>
+      <p style="color:rgba(25,25,24,0.70);margin-bottom:32px;">Brief us on your mission.</p>
+      <div class="demo-row" style="justify-content:center;">
+        <a class="btn btn-primary" style="background:var(--black);color:var(--cream);border-color:var(--black);">[ SEND A BRIEF ]</a>
+        <a class="btn" style="background:transparent;color:var(--black);border:1px solid rgba(25,25,24,0.40);">[ CAPABILITY DECK ]</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter Bar -->
+  <div class="chapter-bar">
+    <span class="chapter-bar__number">§ 01</span>
+    <span class="chapter-bar__sep">·</span>
+    <span class="chapter-bar__name">PALETTE</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="reveal-observer.js"></script>
+  <script src="text-scramble.js"></script>
+
+</body>
+</html>

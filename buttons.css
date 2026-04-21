@@ -1,0 +1,174 @@
+/* ==========================================================================
+   HUGINN — Buttons
+   Requires: tokens.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Base reset
+-------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  padding: 12px 24px;
+  transition:
+    background-color 150ms var(--ease-surgical),
+    color 150ms var(--ease-surgical),
+    border-color 150ms var(--ease-surgical);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Primary — [ BRIEF US ] style
+   Orange fill, black text. Main CTA.
+-------------------------------------------------------------------------- */
+
+.btn-primary {
+  background-color: var(--orange);
+  color: var(--black);
+  border-color: var(--orange);
+}
+
+.btn-primary:hover {
+  background-color: var(--orange-hover);
+  border-color: var(--orange-hover);
+}
+
+.btn-primary:active {
+  background-color: #CC4200;
+}
+
+/* --------------------------------------------------------------------------
+   Secondary — outline
+   Transparent fill, border visible. Adapts to surface.
+-------------------------------------------------------------------------- */
+
+/* On dark surface */
+.dark-section .btn-secondary,
+.btn-secondary--dark {
+  background-color: transparent;
+  color: var(--text-light-2);
+  border-color: var(--dark-border-active);
+}
+
+.dark-section .btn-secondary:hover,
+.btn-secondary--dark:hover {
+  color: var(--text-light);
+  border-color: var(--orange);
+}
+
+/* On cream surface */
+.cream-section .btn-secondary,
+.btn-secondary--cream {
+  background-color: transparent;
+  color: var(--text-dark-2);
+  border-color: var(--cream-border-active);
+}
+
+.cream-section .btn-secondary:hover,
+.btn-secondary--cream:hover {
+  color: var(--text-dark);
+  border-color: var(--orange);
+}
+
+/* --------------------------------------------------------------------------
+   Ghost — text only, no border
+   Used for lower-hierarchy actions
+-------------------------------------------------------------------------- */
+
+.btn-ghost {
+  background-color: transparent;
+  border-color: transparent;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.dark-section .btn-ghost {
+  color: var(--grey);
+}
+
+.dark-section .btn-ghost:hover {
+  color: var(--text-light);
+}
+
+.cream-section .btn-ghost {
+  color: var(--grey);
+}
+
+.cream-section .btn-ghost:hover {
+  color: var(--text-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Data button — yellow fill, dark text. Dark sections only, use rarely.
+-------------------------------------------------------------------------- */
+
+.btn-data {
+  background-color: var(--yellow);
+  color: var(--black);
+  border-color: var(--yellow);
+}
+
+.btn-data:hover {
+  background-color: var(--yellow-dark);
+  border-color: var(--yellow-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Arrow variant — [ TEXT → ] with animated arrow
+-------------------------------------------------------------------------- */
+
+.btn-arrow::after {
+  content: '→';
+  display: inline-block;
+  transition: transform 200ms var(--ease-surgical);
+}
+
+.btn-arrow:hover::after {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   Bracket variant — [ TEXT ] with animated brackets
+-------------------------------------------------------------------------- */
+
+.btn-bracket {
+  position: relative;
+}
+
+.btn-bracket::before { content: '['; margin-right: var(--space-sm); }
+.btn-bracket::after  { content: ']'; margin-left: var(--space-sm); }
+
+.btn-bracket::before,
+.btn-bracket::after {
+  font-family: var(--font-mono);
+  transition: transform 150ms var(--ease-surgical);
+  display: inline-block;
+}
+
+.btn-bracket:hover::before { transform: translateX(-4px); }
+.btn-bracket:hover::after  { transform: translateX(4px); }
+
+/* --------------------------------------------------------------------------
+   Sizes
+-------------------------------------------------------------------------- */
+
+.btn-sm {
+  font-size: var(--text-mono);
+  padding: 8px 16px;
+}
+
+.btn-lg {
+  font-size: var(--text-body);
+  padding: 16px 32px;
+}

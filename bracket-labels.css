@@ -1,0 +1,159 @@
+/* ==========================================================================
+   HUGINN — [ BRACKET ] Labels
+   Monospace bracket syntax for section numbers, tags, status chips, CTAs.
+   Requires: tokens.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Base bracket label
+   Usage: <span class="bracket-label">01</span>
+          renders as: [ 01 ]
+-------------------------------------------------------------------------- */
+
+.bracket-label {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.bracket-label::before {
+  content: '[';
+  display: inline-block;
+  margin-right: 4px;
+  transition: transform 150ms var(--ease-surgical);
+}
+
+.bracket-label::after {
+  content: ']';
+  display: inline-block;
+  margin-left: 4px;
+  transition: transform 150ms var(--ease-surgical);
+}
+
+/* Animate brackets on hover */
+.bracket-label:hover::before { transform: translateX(-4px); }
+.bracket-label:hover::after  { transform: translateX(4px); }
+
+/* --------------------------------------------------------------------------
+   Section number variant — large, yellow (dark sections)
+   Usage: <span class="bracket-section">§ 05</span>
+-------------------------------------------------------------------------- */
+
+.bracket-section {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--yellow);
+  text-transform: uppercase;
+}
+
+.bracket-section::before { content: '[ '; }
+.bracket-section::after  { content: ' ]'; }
+
+/* --------------------------------------------------------------------------
+   Tag / chip variant — surface adapts
+   Usage: <span class="bracket-tag">CARTOGRAPHY</span>
+-------------------------------------------------------------------------- */
+
+.bracket-tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid currentColor;
+  color: var(--grey);
+  white-space: nowrap;
+}
+
+/* Dark surface tag */
+.dark-section .bracket-tag {
+  color: var(--grey);
+  border-color: var(--dark-border-active);
+}
+
+/* Cream surface tag */
+.cream-section .bracket-tag {
+  color: var(--grey);
+  border-color: var(--cream-border);
+}
+
+/* Yellow filled — OPEN status */
+.bracket-tag--open {
+  background-color: transparent;
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+/* Yellow filled chip — CLOSED status (cream surface) */
+.bracket-tag--closed {
+  background-color: var(--yellow);
+  color: var(--black);
+  border-color: var(--yellow);
+}
+
+/* Orange — active / featured */
+.bracket-tag--active {
+  background-color: var(--orange);
+  color: var(--black);
+  border-color: var(--orange);
+}
+
+/* --------------------------------------------------------------------------
+   CTA bracket — larger, interactive
+   Usage: <a class="bracket-cta" href="#">BRIEF US</a>
+-------------------------------------------------------------------------- */
+
+.bracket-cta {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--grey);
+  transition: color 150ms var(--ease-surgical);
+  cursor: pointer;
+}
+
+.bracket-cta::before {
+  content: '[';
+  margin-right: 6px;
+  display: inline-block;
+  transition: transform 150ms var(--ease-surgical);
+}
+
+.bracket-cta::after {
+  content: ']';
+  margin-left: 6px;
+  display: inline-block;
+  transition: transform 150ms var(--ease-surgical);
+}
+
+.bracket-cta:hover { color: var(--text-light); }
+.bracket-cta:hover::before { transform: translateX(-4px); }
+.bracket-cta:hover::after  { transform: translateX(4px); }
+
+.dark-section .bracket-cta:hover { color: var(--text-light); }
+.cream-section .bracket-cta:hover { color: var(--text-dark); }
+
+/* Orange CTA variant */
+.bracket-cta--orange {
+  color: var(--orange);
+}
+.bracket-cta--orange:hover {
+  color: var(--orange-hover);
+}

@@ -1,0 +1,172 @@
+/* ==========================================================================
+   HUGINN — Image Treatments
+   Three modes for aerial photography and sensor imagery.
+   Requires: tokens.css, animations.css (for halftone reveal transition)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   MODE A — Halftone Reveal
+   Halftone dot overlay transitions to full photograph on scroll entry.
+   Add .halftone-container to wrapper, .halftone-overlay + .halftone-photo inside.
+
+   HTML:
+   <div class="halftone-container hud-frame" data-reveal>
+     <div class="halftone-overlay"></div>
+     <img class="halftone-photo" src="aerial.jpg" alt="Aerial orthomosaic survey">
+   </div>
+-------------------------------------------------------------------------- */
+
+/* Base is defined in animations.css — this file extends with size variants */
+
+/* Square / 1:1 aspect ratio */
+.halftone-container--square {
+  aspect-ratio: 1;
+}
+
+/* Landscape 16:9 */
+.halftone-container--wide {
+  aspect-ratio: 16 / 9;
+}
+
+/* Portrait 3:4 */
+.halftone-container--portrait {
+  aspect-ratio: 3 / 4;
+}
+
+/* Full-height (used in split layouts) */
+.halftone-container--full {
+  height: 100%;
+  min-height: 400px;
+}
+
+/* Dot density variants */
+.halftone-overlay--fine {
+  background-size: 3px 3px;
+}
+
+.halftone-overlay--coarse {
+  background-size: 8px 8px;
+}
+
+/* --------------------------------------------------------------------------
+   MODE B — Bayer Dither Overlay
+   Static dither pattern over photograph. Subtle, always-on.
+   Add .dither-image to any <img> or image wrapper.
+
+   HTML:
+   <div class="dither-image">
+     <img src="drone-photo.jpg" alt="...">
+   </div>
+
+   Base styles defined in animations.css (.dither-image::after)
+-------------------------------------------------------------------------- */
+
+/* Stronger dither for stylistic emphasis */
+.dither-image--heavy::after {
+  opacity: 1;
+}
+
+/* Light dither — barely visible texture */
+.dither-image--light::after {
+  opacity: 0.3;
+}
+
+/* --------------------------------------------------------------------------
+   MODE C — Background Halftone Texture
+   CSS-only dot texture for full section backgrounds.
+   No image needed. Dark sections only.
+
+   HTML:
+   <section class="dark-section halftone-bg">...</section>
+
+   Base defined in animations.css (.halftone-bg)
+-------------------------------------------------------------------------- */
+
+/* Dense texture */
+.halftone-bg--dense {
+  background-image: radial-gradient(
+    circle,
+    rgba(243, 255, 68, 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 6px 6px;
+}
+
+/* Sparse texture */
+.halftone-bg--sparse {
+  background-image: radial-gradient(
+    circle,
+    rgba(243, 255, 68, 0.03) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* --------------------------------------------------------------------------
+   ASCII Art Overlay (Mode D — card-specific)
+   Defined in ascii-card.css.
+   Documented here for reference only.
+-------------------------------------------------------------------------- */
+
+/*
+  .ascii-overlay — yellow pre block overlay on .ascii-card hover.
+  Characters: #F3FF44 on #191918 canvas. Font: Courier New 8px.
+  See: src/components/ascii-card.css
+*/
+
+/* --------------------------------------------------------------------------
+   HUD Image Frame
+   Full image treatment: dither + HUD brackets + scan line.
+   Compose on any drone/sensor photography.
+
+   HTML:
+   <div class="hud-image-frame hud-frame scan-target">
+     <div class="dither-image">
+       <img src="..." alt="...">
+     </div>
+     <div class="scan-line"></div>
+     <span class="hud-image-frame__caption bracket-label">DJI L2 · RTK LOCK</span>
+   </div>
+-------------------------------------------------------------------------- */
+
+.hud-image-frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.hud-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 300ms var(--ease-surgical);
+}
+
+.hud-image-frame:hover img {
+  filter: brightness(1.04);
+}
+
+/* Caption tag — appears bottom-left on hover */
+.hud-image-frame__caption {
+  position: absolute;
+  bottom: var(--space-md);
+  left: var(--space-md);
+  background-color: rgba(25, 25, 24, 0.85);
+  color: var(--grey);
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 200ms var(--ease-surgical),
+    transform 200ms var(--ease-surgical);
+}
+
+.hud-image-frame:hover .hud-image-frame__caption {
+  opacity: 1;
+  transform: translateY(0);
+}

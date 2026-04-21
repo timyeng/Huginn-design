@@ -1,0 +1,227 @@
+/* ==========================================================================
+   HUGINN — Accordion
+   FAQ (cream) and Blog/Insight (dark) expandable rows.
+   Requires: tokens.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   FAQ Accordion — cream surface
+-------------------------------------------------------------------------- */
+
+.faq {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq__item {
+  border-bottom: 1px solid var(--cream-border);
+  overflow: hidden;
+}
+
+.faq__trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: var(--space-lg) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  cursor: pointer;
+  text-align: left;
+}
+
+.faq__question {
+  font-family: var(--font-body);
+  font-size: var(--text-h4);
+  font-weight: 500;
+  color: var(--text-dark);
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.faq__icon {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  font-weight: 400;
+  color: var(--orange);
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+  transition: transform 200ms var(--ease-surgical);
+}
+
+/* Expanded state */
+.faq__item.is-open .faq__icon {
+  transform: rotate(45deg);
+}
+
+.faq__body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms var(--ease-surgical);
+}
+
+.faq__item.is-open .faq__body {
+  grid-template-rows: 1fr;
+}
+
+.faq__body-inner {
+  overflow: hidden;
+  padding-bottom: var(--space-lg);
+}
+
+.faq__answer {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  color: var(--text-dark-2);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Blog / Insight Accordion — dark surface
+-------------------------------------------------------------------------- */
+
+.insight-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.insight-item {
+  border-bottom: 1px solid var(--dark-border);
+  overflow: hidden;
+}
+
+.insight-trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: var(--space-lg) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  cursor: pointer;
+  text-align: left;
+  min-height: 72px;
+}
+
+.insight-trigger__left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1;
+}
+
+.insight-trigger__title {
+  font-family: var(--font-body);
+  font-size: var(--text-h4);
+  font-weight: 500;
+  color: var(--text-light);
+  margin: 0;
+  letter-spacing: -0.005em;
+}
+
+.insight-trigger__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.insight-trigger__date {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  color: var(--grey);
+}
+
+/* Status tag inside insight */
+.insight-trigger .bracket-tag {
+  font-size: 10px;
+  padding: 3px 8px;
+}
+
+/* Expand icon */
+.insight-trigger__icon {
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  color: var(--grey);
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease-surgical), color 150ms var(--ease-surgical);
+}
+
+.insight-item.is-open .insight-trigger__icon {
+  transform: rotate(45deg);
+  color: var(--yellow);
+}
+
+/* Expanded body */
+.insight-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms var(--ease-surgical);
+}
+
+.insight-item.is-open .insight-body {
+  grid-template-rows: 1fr;
+}
+
+.insight-body-inner {
+  overflow: hidden;
+  padding-bottom: var(--space-lg);
+}
+
+.insight-body__layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.insight-body__text {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  color: var(--text-light-2);
+  line-height: 1.6;
+  margin: 0 0 var(--space-md);
+}
+
+.insight-body__cta {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: color 150ms var(--ease-surgical);
+}
+
+.insight-body__cta::after {
+  content: '→';
+  transition: transform 150ms var(--ease-surgical);
+}
+
+.insight-body__cta:hover { color: var(--orange-hover); }
+.insight-body__cta:hover::after { transform: translateX(4px); }
+
+.insight-body__image {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--dark-inset);
+}
+
+.insight-body__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .insight-body__layout {
+    grid-template-columns: 1fr;
+  }
+}

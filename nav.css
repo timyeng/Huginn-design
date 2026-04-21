@@ -1,0 +1,147 @@
+/* ==========================================================================
+   HUGINN — Navigation
+   Fixed top nav + Fixed bottom chapter bar
+   Requires: tokens.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Primary Navigation
+-------------------------------------------------------------------------- */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background-color: var(--dark-canvas);
+  border-bottom: 1px solid var(--dark-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--container-pad);
+  z-index: var(--z-nav);
+}
+
+/* Wordmark */
+.nav__wordmark {
+  font-family: var(--font-body);
+  font-size: var(--text-h4);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-light);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nav__wordmark:hover {
+  color: var(--cream);
+}
+
+/* Links group */
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav__link {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--grey);
+  text-decoration: none;
+  transition: color 150ms var(--ease-surgical);
+}
+
+.nav__link:hover {
+  color: var(--text-light);
+}
+
+.nav__link.is-active {
+  color: var(--orange);
+}
+
+/* CTA */
+.nav__cta {
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--black);
+  background-color: var(--orange);
+  text-decoration: none;
+  padding: 10px 18px;
+  transition:
+    background-color 150ms var(--ease-surgical),
+    color 150ms var(--ease-surgical);
+}
+
+.nav__cta:hover {
+  background-color: var(--orange-hover);
+}
+
+/* Mobile: hide links, show hamburger (implement toggle separately) */
+@media (max-width: 768px) {
+  .nav__links { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Chapter Bar — fixed bottom
+-------------------------------------------------------------------------- */
+
+.chapter-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--chapter-height);
+  background-color: var(--dark-canvas);
+  border-top: 1px solid var(--dark-border);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--container-pad);
+  z-index: var(--z-chapter);
+  gap: var(--space-sm);
+}
+
+.chapter-bar__number {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 400;
+  color: var(--yellow);
+  letter-spacing: 0.08em;
+}
+
+.chapter-bar__sep {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  color: rgba(255, 254, 241, 0.20);
+}
+
+.chapter-bar__name {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 400;
+  color: var(--grey);
+  letter-spacing: 0.04em;
+}
+
+/* Mobile: hide section name */
+@media (max-width: 768px) {
+  .chapter-bar__name { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Chapter Bar — JS update via IntersectionObserver
+   Usage: data-chapter-section="§ 04" data-chapter-name="POSITIONING"
+-------------------------------------------------------------------------- */
+
+/* JS sets .chapter-bar's data attributes and updates innerHTML of
+   .chapter-bar__number and .chapter-bar__name */
